@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planungstool für Reinigungsfirmen - Mitarbeiter, Objekte, Einsätze und Events verwalten">
+    <title>Reinigungsplaner</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🧹</span>
+                    <span class="logo-text">Reinigungsplaner</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li class="nav-item" data-view="mitarbeiter">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Mitarbeiter</span>
+                </li>
+                <li class="nav-item" data-view="objekte">
+                    <span class="nav-icon">🏢</span>
+                    <span class="nav-text">Objekte</span>
+                </li>
+                <li class="nav-item" data-view="einsaetze">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Einsätze</span>
+                </li>
+                <li class="nav-item" data-view="events">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-text">Events</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn-demo" id="loadDemoData">
+                    <span>🔄</span> Demo-Daten laden
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <span class="current-date" id="currentDate"></span>
+                </div>
+            </header>
+            <div class="content-body" id="contentArea">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal Titel</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/models/Mitarbeiter.js"></script>
+    <script src="js/models/Objekt.js"></script>
+    <script src="js/models/Einsatz.js"></script>
+    <script src="js/models/Krankmeldung.js"></script>
+    <script src="js/models/Vertretung.js"></script>
+    <script src="js/models/Event.js"></script>
+    <script src="js/services/DataService.js"></script>
+    <script src="js/services/PlanungsService.js"></script>
+    <script src="js/views/DashboardView.js"></script>
+    <script src="js/views/MitarbeiterView.js"></script>
+    <script src="js/views/ObjekteView.js"></script>
+    <script src="js/views/EinsaetzeView.js"></script>
+    <script src="js/views/EventsView.js"></script>
+    <script src="js/data/beispieldaten.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
